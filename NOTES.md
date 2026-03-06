@@ -207,6 +207,41 @@ console.log(fruits[0]); // Mango
 console.log(fruits.length); // 3
 ```
 
+#### Array operations: access, assign, update, delete
+
+1. **Access values**
+```js
+const scores = [10, 20, 30, 40];
+console.log(scores[0]); // first item
+console.log(scores[scores.length - 1]); // last item
+```
+
+2. **Assign values**
+```js
+const colors = [];
+colors[0] = 'Red';
+colors[1] = 'Blue';
+console.log(colors); // ['Red', 'Blue']
+```
+
+3. **Update values**
+```js
+const cities = ['Nairobi', 'Mombasa', 'Kisumu'];
+cities[1] = 'Nakuru';
+console.log(cities); // ['Nairobi', 'Nakuru', 'Kisumu']
+```
+
+4. **Delete values**
+```js
+const nums = [1, 2, 3, 4];
+
+nums.pop(); // removes last -> [1,2,3]
+nums.shift(); // removes first -> [2,3]
+nums.splice(0, 1); // removes from index -> [3]
+```
+
+> Avoid `delete nums[1]` for arrays because it leaves an empty slot.
+
 ### B) Objects
 Key-value pairs.
 ```js
@@ -220,6 +255,49 @@ const student = {
 console.log(student.name);     // dot notation
 console.log(student['admNo']); // bracket notation
 ```
+
+#### Object operations: access, assign, update, delete
+
+1. **Access values**
+```js
+console.log(student.name); // dot notation
+console.log(student['admNo']); // bracket notation
+```
+
+2. **Assign new properties**
+```js
+student.school = 'GoMyCode';
+student['country'] = 'Kenya';
+```
+
+3. **Update existing values**
+```js
+student.age = 21;
+student['name'] = 'Amina';
+```
+
+4. **Delete properties**
+```js
+delete student.isKenyan;
+```
+
+#### Common Object methods (built-in)
+```js
+const user = { id: 1, name: 'Ali', role: 'student' };
+
+console.log(Object.keys(user));   // ['id', 'name', 'role']
+console.log(Object.values(user)); // [1, 'Ali', 'student']
+console.log(Object.entries(user)); // [['id',1],['name','Ali'],['role','student']]
+
+const profile = { age: 20 };
+const merged = Object.assign({}, user, profile);
+console.log(merged);
+```
+
+#### Object types (briefly)
+1. **Object literal**: `{ name: 'Ali' }` (most common)
+2. **Built-in objects**: `Array`, `Date`, `Math`, `Map`, etc.
+3. **Custom/class objects**: created with `class` and `new`
 
 ---
 
@@ -406,6 +484,26 @@ const result = applyOperation(10, 5, (x, y) => x - y);
 console.log(result); // 5
 ```
 
+### 6. IIFE (Immediately Invoked Function Expression)
+An IIFE runs immediately after it is defined.
+```js
+(function () {
+  console.log('I run immediately!');
+})();
+```
+
+With parameters:
+```js
+((name) => {
+  console.log('Hello ' + name);
+})('Mwero');
+```
+
+Why use IIFE?
+- Avoid polluting global scope
+- Create private variables quickly
+- Run setup code once
+
 ---
 
 ## 12) Common Array Methods
@@ -547,7 +645,7 @@ console.log(words); // ['red','green','blue']
 6. Control structures
 7. Loops
 8. Functions (basic → params → default params → return)
-9. Function types (declaration, arrow, callback, HOF)
+9. Function types (declaration, arrow, anonymous, callback, HOF, IIFE)
 10. Arrays and objects
 11. Common array and string methods
 12. Mini practice tasks per topic
@@ -574,6 +672,4 @@ console.log(words); // ['red','green','blue']
 5. Given `[1,2,3,4,5]`, create new array of even numbers with `filter()`.
 6. Given `' hello js '`, return `'HELLO JS'` (use `trim` + `toUpperCase`).
 
----
 
-If you want, the next step is to split this into lesson-by-lesson handouts (Lesson 1, Lesson 2, etc.) and attach one mini quiz per lesson.

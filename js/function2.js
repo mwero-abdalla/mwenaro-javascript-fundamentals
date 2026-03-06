@@ -66,3 +66,11 @@ function salamu(name, greeting, callback) {
 }
 
 salamu("Mwero", "Hola!", print);
+
+(function () {
+  console.log("IIFE: this runs immediately after definition");
+})();
+
+((name) => {
+  console.log("IIFE with parameter:", name);
+})("Mwero");
